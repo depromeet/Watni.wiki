@@ -4,9 +4,9 @@
 3. 시간이 지나 accessToken이 만료되었을 경우 헤더에 refreshToken을 넣고 토큰 갱신
 
 ### 참고
-- 헤더엔 $CLIENT_ID:$CLIENT_SECRET 형식으로 Base64 인코딩해서 넣어야함
 - Accept 타입이 명시된 일부 API는 헤더에 똑같이 설정해줘야 통신 가능함
 
 ### 토큰 타입
 - Basic : Access Token 발급 전 사용
-- Bearer : Access Token 발급 후 사용### 
+    - 헤더엔 `$CLIENT_ID:$CLIENT_SECRET` 형식으로 Base64 인코딩해서 넣어야함
+- Bearer : Access Token 발급 후 사용
