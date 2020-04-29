@@ -13,32 +13,4 @@
 
 ### 토큰 재발급 방식
 - retrofit response 커스텀
-- errorBody 파싱했을 때 description이 `Invalid token`이면 갱신 요청함 -> 갱신 성공하면 request 다시 시도함
-```
-inline fun <T> retrofitCallback(
-    crossinline fn: (Response<T>?, Throwable?) -> Unit
-): Callback<T> {
-    return object : Callback<T> {
-        override fun onResponse(call: Call<T>, response: Response<T>) {
-            if (!response.isSuccessful && NetworkUtil.isInvalidTokenErr(response.errorBody())) {
-                val refreshResponse = runBlocking {
-                    SignRepository.refreshToken()
-                }
-                if (refreshResponse == null) {
-                    fn(response, null)
-                    return
-                }
-                if (refreshResponse.isSuccessful && refreshResponse.body() != null) {
-                    call.clone().enqueue(this)
-                    return
-                }
-            }
-            fn(response, null)
-        }
-
-        override fun onFailure(call: Call<T>, t: Throwable) {
-            fn(null, t)
-        }
-    }
-}
-```
+- errorBody 파싱했을 때 description이 `Invalid token`이면 갱신 요청함 -> 갱신 성공하면 request 재시도
