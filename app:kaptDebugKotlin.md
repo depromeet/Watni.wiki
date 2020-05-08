@@ -12,3 +12,5 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:kap
 ```
 
 유닛테스트 에러나는데 해결방법을 모르겠다..
+
+https://stackoverflow.com/questions/43848845/errorexecution-failed-for-task-appcompiledebugkotlin-compilation-error
